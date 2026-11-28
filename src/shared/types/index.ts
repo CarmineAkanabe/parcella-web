@@ -50,6 +50,7 @@ export interface DriverSummary {
   averageRating: number
   trustScore: number
   verificationNote: string | null
+  licenseUploaded?: boolean
 }
 
 export interface UserResponse {
@@ -86,6 +87,7 @@ export interface DeliveryParticipant {
 export interface DeliveryDriverSummary {
   id: string
   fullName: string
+  avatarUrl: string | null
   averageRating: number
   trustScore: number
 }
@@ -93,7 +95,7 @@ export interface DeliveryDriverSummary {
 export interface DeliveryResponse {
   id: string
   status: DeliveryStatus
-  paymentStatus: PaymentStatus
+  paymentStatus: PaymentStatus | null
   packageDescription: string
   packageSize: PackageSize
   deliveryFee: number

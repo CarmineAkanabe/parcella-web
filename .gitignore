@@ -31,3 +31,4 @@ dist-ssr
 # dev exclusions
 /.docs
 FRONTEND_PROGRESS.md
+CONTRACT_REQUEST.md

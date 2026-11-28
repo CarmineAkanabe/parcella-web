@@ -75,7 +75,7 @@ const { initMap, setMarker, invalidateSize } = useLeafletMap(mapContainer, {
     isReversing.value = false
 
     if (resolvedAddress) {
-      localAddress.value = resolvedAddress.slice(0, 500)
+      localAddress.value = resolvedAddress.slice(0, 255)
     } else if (!localAddress.value.trim()) {
       localAddress.value = `Pinned Location (${lat.toFixed(5)}, ${lng.toFixed(5)})`
     }
@@ -137,7 +137,7 @@ function selectSearchResult(item: NominatimSearchResult): void {
 
   localLat.value = lat
   localLng.value = lng
-  localAddress.value = item.display_name.slice(0, 500)
+  localAddress.value = item.display_name.slice(0, 255)
   searchResults.value = []
   searchError.value = null
 

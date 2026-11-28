@@ -19,12 +19,18 @@ const selectedFile = ref<File | null>(null)
 const previewUrl = ref<string | null>(null)
 const errorMessage = ref<string | null>(null)
 const isUploading = ref(false)
-const uploadedInSession = ref(false)
 const showReplacePicker = ref(false)
 
 const driver = computed(() => authStore.user?.driver)
 const verificationStatus = computed(() => driver.value?.verificationStatus ?? 'PENDING')
 const verificationNote = computed(() => driver.value?.verificationNote)
+const licenseUploaded = computed(() => Boolean(driver.value?.licenseUploaded))
+
+const shouldShowDropzone = computed(() => {
+  if (verificationStatus.value === 'REJECTED') return true
+  if (verificationStatus.value === 'PENDING' && !licenseUploaded.value) return true
+  return showReplacePicker.value
+})
 
 function triggerFileInput(): void {
   fileInputRef.value?.click()
@@ -69,7 +75,6 @@ async function handleUpload(): Promise<void> {
   try {
     const updated = await uploadLicenseApi(selectedFile.value)
     authStore.user = updated
-    uploadedInSession.value = true
     showReplacePicker.value = false
     clearSelection()
     toast.success('Driver license uploaded. Dossier is now pending admin review.')
@@ -113,17 +118,20 @@ async function handleUpload(): Promise<void> {
     <!-- Status: PENDING -->
     <v-alert
       v-else-if="verificationStatus === 'PENDING'"
-      type="warning"
+      :type="licenseUploaded ? 'info' : 'warning'"
       variant="tonal"
       density="comfortable"
       class="mb-4"
     >
-      <div class="text-subtitle-2 font-weight-bold">Verification In Progress</div>
-      <div class="text-body-2 mt-1">
-        Your account is awaiting compliance approval from platform administrators. Ensure your official driver's license is uploaded.
+      <div class="text-subtitle-2 font-weight-bold">
+        {{ licenseUploaded ? 'License On File — Waiting for Review' : 'Driver License Upload Required' }}
       </div>
-      <div v-if="uploadedInSession" class="mt-2 font-mono text-caption text-success font-weight-bold">
-        ✓ License photo uploaded in this session &bull; Queued for admin review
+      <div class="text-body-2 mt-1">
+        {{
+          licenseUploaded
+            ? 'Your driver license image is stored and queued for administrator verification. You can replace the file below if needed.'
+            : 'Please upload a clear photo of your official driver license so an administrator can approve your courier account.'
+        }}
       </div>
     </v-alert>
 
@@ -150,8 +158,8 @@ async function handleUpload(): Promise<void> {
       class="mb-3"
     />
 
-    <!-- Upload section for PENDING, REJECTED, or when APPROVED user clicks replace -->
-    <div v-if="verificationStatus !== 'APPROVED' || showReplacePicker">
+    <!-- Upload section when license not yet uploaded, rejected, or user clicks replace -->
+    <div v-if="shouldShowDropzone">
       <input
         ref="fileInputRef"
         type="file"
@@ -208,8 +216,8 @@ async function handleUpload(): Promise<void> {
       </div>
     </div>
 
-    <!-- Toggle replace button for APPROVED status -->
-    <div v-if="verificationStatus === 'APPROVED' && !showReplacePicker" class="text-right">
+    <!-- Toggle replace button when license is already on file (APPROVED or PENDING with licenseUploaded) -->
+    <div v-if="!shouldShowDropzone" class="text-right">
       <v-btn
         variant="text"
         size="small"
@@ -217,7 +225,7 @@ async function handleUpload(): Promise<void> {
         prepend-icon="mdi-file-refresh-outline"
         @click="showReplacePicker = true"
       >
-        Update / Replace License
+        Replace License Photo
       </v-btn>
     </div>
   </AppCard>
