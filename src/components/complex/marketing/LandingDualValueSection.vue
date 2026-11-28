@@ -1,16 +1,16 @@
 <script setup lang="ts">
 const senderHighlights = [
   {
-    title: 'Your Money Stays Safe',
-    detail: 'Your payment is held in escrow until your package reaches the receiver.',
+    title: 'Secure Payments',
+    detail: 'Your payment is protected until your package reaches the receiver.',
   },
   {
-    title: 'Clear Step-by-Step Tracking',
-    detail: 'Follow your package from pickup to drop-off across Douala and Yaoundé.',
+    title: 'Guaranteed Delivery',
+    detail: '6-digit pickup and delivery codes verify every step of the trip.',
   },
   {
-    title: 'Fair Dispute Support',
-    detail: 'If something goes wrong, our support team steps in to refund you or settle fairly.',
+    title: 'Refunds Granted',
+    detail: 'Cancelled or declined deliveries before pickup are automatically refunded.',
   },
 ]
 
@@ -41,7 +41,7 @@ const courierHighlights = [
             </h2>
             <p class="text-body-2 text-medium-emphasis mb-6 lh-relaxed">
               No more riders disappearing with your goods or buyers refusing to pay at the door.
-              The delivery fee is locked in escrow before your package leaves.
+              Your payment is protected from pickup to drop-off.
             </p>
 
             <div class="d-flex flex-column ga-4 mb-6">
@@ -75,7 +75,7 @@ const courierHighlights = [
               Know your payment is ready before you start driving.
             </h2>
             <p class="text-body-2 showcase-muted-text mb-5 lh-relaxed">
-              No more unpaid trips. You see the exact XAF payout waiting in escrow before you accept a delivery.
+              No more unpaid trips. You see the exact XAF payout secured before you accept a delivery.
             </p>
 
             <div class="fleet-photo-banner rounded-lg overflow-hidden position-relative mb-5">

@@ -1,22 +1,22 @@
 <script setup lang="ts">
 const trustFeatures = [
   {
-    icon: 'mdi-lock-check-outline',
+    icon: 'mdi-shield-check-outline',
     color: 'success',
-    title: 'Escrow-Protected Payments',
-    detail: 'Funds held securely until your 6-digit drop-off PIN code is confirmed at physical delivery.',
+    title: 'Guaranteed Delivery',
+    detail: 'Your payment is held safely until your package is delivered and confirmed.',
   },
   {
     icon: 'mdi-card-account-details-outline',
     color: 'primary',
-    title: 'Verified Local Couriers',
-    detail: 'Strictly ID-vetted bike, motorbike, car, and van couriers active across Douala & Yaoundé hubs.',
+    title: 'Verified Couriers',
+    detail: 'Every driver is license-checked before they can accept deliveries.',
   },
   {
-    icon: 'mdi-dialpad',
+    icon: 'mdi-cash-refund',
     color: 'secondary',
-    title: '2-Step Handshake Codes',
-    detail: 'Instant cryptographic pickup and drop-off verification to protect both sender and courier.',
+    title: 'Refunds Granted',
+    detail: 'Automatic refunds if a request is cancelled or declined before pickup.',
   },
 ]
 </script>
@@ -29,38 +29,36 @@ const trustFeatures = [
         <v-sheet
           theme="dark"
           rounded="xl"
-          class="auth-showcase w-100 d-flex flex-column justify-space-between pa-8 pa-lg-9 position-relative overflow-hidden"
+          class="auth-showcase w-100 d-flex flex-column justify-space-between pa-8 position-relative overflow-hidden"
         >
-          <!-- Real Photographic Background Layer -->
           <div class="auth-showcase__photo" aria-hidden="true" />
           <div class="auth-showcase__overlay" aria-hidden="true" />
 
           <div class="position-relative z-content">
-            <div class="showcase-protocol-pill d-inline-flex align-center ga-2 px-3 py-1 mb-5 font-mono text-caption">
+            <div class="showcase-protocol-pill d-inline-flex align-center ga-2 px-3 py-1 mb-5 text-caption font-weight-bold">
               <v-icon icon="mdi-shield-check-outline" color="primary" size="15" />
-              <span>Escrow Protocol CEMAC · #7492-CMR</span>
+              <span>Guaranteed Package Delivery</span>
             </div>
 
             <h1 class="text-h4 font-weight-bold mb-3 showcase-headline">
-              Send packages across Douala and Yaoundé with escrow protection.
+              Safe package delivery with secure Mobile Money payments.
             </h1>
 
             <p class="text-body-2 showcase-muted-text mb-6 lh-relaxed">
-              Never lose money to unverified couriers or unfulfilled deliveries. Parcella safeguards
-              buyer payments in escrow until physical package handover is verified.
+              Send and receive parcels with confidence. Your payment stays protected until physical handover is confirmed with a 6-digit code.
             </p>
 
             <div class="d-flex flex-column ga-3">
               <div
                 v-for="item in trustFeatures"
                 :key="item.title"
-                class="pa-4 showcase-spec-card rounded-lg d-flex align-start ga-3"
+                class="pa-3.5 showcase-spec-card rounded-lg d-flex align-start ga-3"
               >
-                <v-avatar :color="item.color" variant="tonal" rounded="lg" size="38" class="flex-shrink-0 mt-1">
+                <v-avatar :color="item.color" variant="tonal" rounded="lg" size="36" class="flex-shrink-0 mt-0.5">
                   <v-icon :icon="item.icon" size="18" />
                 </v-avatar>
                 <div>
-                  <div class="text-subtitle-2 font-weight-bold text-white mb-1">
+                  <div class="text-subtitle-2 font-weight-bold text-white mb-0.5">
                     {{ item.title }}
                   </div>
                   <div class="text-caption showcase-muted-text lh-relaxed">
@@ -71,18 +69,11 @@ const trustFeatures = [
             </div>
           </div>
 
-          <div class="pt-5 mt-6 showcase-footer position-relative z-content">
-            <div class="d-flex align-center justify-space-between text-caption mb-2">
-              <span class="showcase-muted-text">Live Corridor Performance</span>
-              <span class="font-mono text-success font-weight-bold">99.8% Release Rate</span>
-            </div>
-            <div class="showcase-corridor-bar px-3 py-2 rounded-lg d-flex align-center justify-space-between font-mono text-caption">
-              <div class="d-flex align-center ga-2">
-                <span class="corridor-dot" />
-                <span>Douala – Yaoundé Express Corridor</span>
-              </div>
-              <span class="showcase-muted-text">Regulated CEMAC</span>
-            </div>
+          <div class="pt-4 mt-6 showcase-footer position-relative z-content d-flex align-center justify-space-between text-caption">
+            <span class="showcase-muted-text">Protected by 6-digit handover codes</span>
+            <RouterLink to="/terms" class="text-primary font-weight-bold text-decoration-none">
+              Terms &amp; Conditions &rarr;
+            </RouterLink>
           </div>
         </v-sheet>
       </v-col>
@@ -97,7 +88,7 @@ const trustFeatures = [
 
 <style scoped>
 .max-w-auth-split {
-  max-width: 1200px;
+  max-width: 1180px;
 }
 
 .auth-showcase {
@@ -150,7 +141,7 @@ const trustFeatures = [
 }
 
 .lh-relaxed {
-  line-height: 1.52;
+  line-height: 1.5;
 }
 
 .showcase-spec-card {
@@ -161,18 +152,5 @@ const trustFeatures = [
 
 .showcase-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.showcase-corridor-bar {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.corridor-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background-color: rgb(var(--v-theme-success));
 }
 </style>

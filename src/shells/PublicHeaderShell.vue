@@ -15,16 +15,10 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
 <template>
   <header class="public-header-shell px-4 px-md-8 py-3">
     <div class="max-w-public-shell mx-auto d-flex align-center justify-space-between ga-4">
-      <!-- Brand + Active Corridor Pill -->
       <div class="d-flex align-center ga-4 min-w-0">
         <RouterLink to="/" class="text-decoration-none d-inline-flex align-center">
-          <AppLogo size="md" subtitle="CEMAC Escrow Logistics" />
+          <AppLogo size="md" subtitle="Guaranteed Delivery" />
         </RouterLink>
-
-        <div class="corridor-pill d-none d-lg-inline-flex align-center ga-2 px-3 py-1 rounded-pill font-mono text-caption whitespace-nowrap">
-          <span class="corridor-dot flex-shrink-0" />
-          <span>Douala &amp; Yaoundé Hubs Active</span>
-        </div>
       </div>
 
       <!-- Center Marketing Nav Links -->
@@ -41,14 +35,14 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
           class="public-nav-link text-body-2 font-weight-semibold text-decoration-none"
           :class="{ 'public-nav-link--active': route.path === '/about' }"
         >
-          About &amp; Provisions
+          About Us
         </RouterLink>
         <RouterLink
-          to="/register"
+          to="/terms"
           class="public-nav-link text-body-2 font-weight-semibold text-decoration-none"
-          :class="{ 'public-nav-link--active': route.path === '/register' }"
+          :class="{ 'public-nav-link--active': route.path === '/terms' }"
         >
-          Courier Network
+          Terms &amp; Conditions
         </RouterLink>
       </nav>
 
@@ -63,7 +57,7 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
           to="/"
           class="d-none d-sm-inline-flex font-weight-semibold"
         >
-          Return to Home
+          Home
         </v-btn>
 
         <v-btn
@@ -86,7 +80,7 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
             :to="authStore.homeRoute"
             class="font-weight-bold px-4"
           >
-            Open Dashboard
+            Dashboard
           </v-btn>
         </template>
         <template v-else-if="!isAuthScreen">
@@ -107,7 +101,7 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
             to="/register"
             class="font-weight-bold px-4"
           >
-            Send a Package
+            Get Started
           </v-btn>
         </template>
       </div>
@@ -127,23 +121,6 @@ const isAuthScreen = computed(() => route.name === 'login' || route.name === 're
 
 .max-w-public-shell {
   max-width: 1240px;
-}
-
-.whitespace-nowrap {
-  white-space: nowrap;
-}
-
-.corridor-pill {
-  background-color: rgb(var(--v-theme-surface-variant));
-  border: 1px solid var(--border-subtle);
-}
-
-.corridor-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: rgb(var(--v-theme-success));
 }
 
 .public-nav-link {

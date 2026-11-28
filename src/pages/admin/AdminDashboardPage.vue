@@ -6,9 +6,8 @@ import { PageHeader, AppCard, StatusPill, EmptyState } from '@/components/common
 <template>
   <div>
     <PageHeader
-      eyebrow="Network Governance"
-      title="Platform Operations Overview"
-      subtitle="Monitor fleet verification queues, active escrow volume, and dispute adjudications."
+      title="Admin Dashboard"
+      subtitle="Review driver applications, monitor deliveries, and resolve disputes."
     >
       <template #status>
         <StatusPill status="APPROVED" />
@@ -27,34 +26,34 @@ import { PageHeader, AppCard, StatusPill, EmptyState } from '@/components/common
 
     <v-row class="mt-2">
       <v-col cols="12" md="4">
-        <AppCard eyebrow="VERIFICATION QUEUE" title="Pending Driver Dossiers">
+        <AppCard title="Pending Driver Reviews">
           <div class="d-flex align-center justify-space-between">
             <span class="text-h4 font-mono font-weight-bold text-primary">0</span>
             <StatusPill status="PENDING" size="small" />
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            Awaiting KYC &amp; license inspection
+            Awaiting license verification
           </div>
         </AppCard>
       </v-col>
       <v-col cols="12" md="4">
-        <AppCard eyebrow="ESCROW CUSTODY" title="Locked Platform Volume">
+        <AppCard title="Active Delivery Volume">
           <div class="text-h4 font-mono font-weight-bold">
             {{ formatXaf(0) }}
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            Across active waybills in transit
+            Across active deliveries in transit
           </div>
         </AppCard>
       </v-col>
       <v-col cols="12" md="4">
-        <AppCard eyebrow="ADJUDICATION" title="Open Escrow Disputes">
+        <AppCard title="Open Disputes">
           <div class="d-flex align-center justify-space-between">
             <span class="text-h4 font-mono font-weight-bold">0</span>
             <StatusPill status="OPEN" size="small" />
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            Requires release or refund ruling
+            Awaiting refund or payout decision
           </div>
         </AppCard>
       </v-col>
@@ -62,9 +61,8 @@ import { PageHeader, AppCard, StatusPill, EmptyState } from '@/components/common
 
     <AppCard
       class="mt-4"
-      eyebrow="GOVERNANCE STREAM"
-      title="Recent Administrative Actions"
-      subtitle="Driver approvals, rejections, and escrow dispute settlements."
+      title="Recent Activity"
+      subtitle="Driver verification decisions and dispute resolutions."
     >
       <EmptyState
         icon="mdi-shield-crown-outline"

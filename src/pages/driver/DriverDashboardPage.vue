@@ -15,9 +15,8 @@ const verificationNote = computed(() => driver.value?.verificationNote)
 <template>
   <div>
     <PageHeader
-      eyebrow="Courier Operations"
-      title="Courier Dispatch Hub"
-      subtitle="Monitor spatial dispatch offers, live custody status, and cleared escrow earnings."
+      title="Driver Dashboard"
+      subtitle="Manage your availability, incoming requests, and wallet earnings."
     >
       <template #status>
         <StatusPill v-if="driver" :status="driver.availabilityStatus" />
@@ -71,7 +70,7 @@ const verificationNote = computed(() => driver.value?.verificationNote)
       </v-col>
 
       <v-col cols="12" sm="6" md="4">
-        <AppCard class="fill-height" eyebrow="TRUST LEDGER" title="Courier Rating &amp; Trust">
+        <AppCard class="fill-height" title="Rating &amp; Trust Score">
           <div class="d-flex align-center justify-space-between">
             <span class="text-h4 font-mono font-weight-bold text-primary">
               {{ driver ? driver.averageRating.toFixed(1) : '5.0' }}
@@ -81,18 +80,18 @@ const verificationNote = computed(() => driver.value?.verificationNote)
             </span>
           </div>
           <div class="text-caption text-medium-emphasis mt-2">
-            Protected by cryptographic delivery handshake completion
+            Based on completed deliveries and customer reviews
           </div>
         </AppCard>
       </v-col>
 
       <v-col cols="12" sm="6" md="4">
-        <AppCard class="fill-height" eyebrow="ESCROW WALLET" title="Cleared XAF Balance">
+        <AppCard class="fill-height" title="Wallet Balance">
           <div class="text-h4 font-mono font-weight-bold">
             {{ formatXaf(0) }}
           </div>
           <div class="text-caption text-medium-emphasis mt-2">
-            Direct Mobile Money payouts (MTN / Orange Money)
+            Available for Mobile Money withdrawal
           </div>
         </AppCard>
       </v-col>
@@ -101,9 +100,8 @@ const verificationNote = computed(() => driver.value?.verificationNote)
     <!-- Proximity Dispatch Queue Card -->
     <AppCard
       class="mt-4"
-      eyebrow="ACTIVE ASSIGNMENT"
-      title="Current Route &amp; Custody"
-      subtitle="Nearby delivery requests matched to your active vehicle capacity appear here."
+      title="Active Delivery"
+      subtitle="Nearby delivery requests matched to your active vehicle appear here."
     >
       <EmptyState
         icon="mdi-compass-outline"

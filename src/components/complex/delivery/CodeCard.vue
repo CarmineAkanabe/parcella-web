@@ -20,14 +20,14 @@ const title = computed(() =>
 
 const eyebrow = computed(() =>
   props.type === 'pickup'
-    ? 'SENDER PICKUP HANDSHAKE'
-    : 'RECEIVER DROP-OFF HANDSHAKE',
+    ? 'SENDER PICKUP CODE'
+    : 'RECEIVER DELIVERY CODE',
 )
 
 const instruction = computed(() =>
   props.type === 'pickup'
-    ? 'Share this 6-digit pickup code with your courier only when they physically collect your parcel at the pickup address.'
-    : 'Share this 6-digit delivery code with your courier only when they physically hand over your parcel at the destination.',
+    ? 'Give this code to your courier only when they arrive to pick up your package.'
+    : 'Give this code to your courier only when they hand over your package at drop-off.',
 )
 
 async function copyCode(): Promise<void> {

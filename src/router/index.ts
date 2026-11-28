@@ -19,7 +19,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/shared/LandingPage.vue'),
     meta: {
       layout: 'public',
-      title: 'Escrow Delivery Platform Cameroon',
+      title: 'Guaranteed Package Delivery in Cameroon',
     },
   },
   {
@@ -28,7 +28,16 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/shared/AboutPage.vue'),
     meta: {
       layout: 'public',
-      title: 'About & Platform Provisions',
+      title: 'About Parcella',
+    },
+  },
+  {
+    path: '/terms',
+    name: 'terms',
+    component: () => import('@/pages/shared/TermsPage.vue'),
+    meta: {
+      layout: 'public',
+      title: 'Terms & Conditions',
     },
   },
   {
@@ -38,7 +47,7 @@ export const routes: RouteRecordRaw[] = [
     meta: {
       layout: 'public',
       guestOnly: true,
-      title: 'Operator Sign In',
+      title: 'Sign In',
     },
   },
   {
@@ -136,7 +145,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['DRIVER'],
-      title: 'Driver Escrow Wallet',
+      title: 'Driver Wallet',
     },
   },
   {
@@ -147,7 +156,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['ADMIN'],
-      title: 'Admin Operations Overview',
+      title: 'Admin Dashboard',
     },
   },
   {
@@ -158,7 +167,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['ADMIN'],
-      title: 'Driver Verification Queue',
+      title: 'Driver Verification',
     },
   },
   {
@@ -169,7 +178,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['ADMIN'],
-      title: 'Driver Verification Dossier',
+      title: 'Driver Review',
     },
   },
   {
@@ -180,7 +189,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['ADMIN'],
-      title: 'Platform Users Directory',
+      title: 'Users Directory',
     },
   },
   {
@@ -191,7 +200,7 @@ export const routes: RouteRecordRaw[] = [
       layout: 'auth',
       requiresAuth: true,
       roles: ['ADMIN'],
-      title: 'Escrow Disputes Resolution',
+      title: 'Disputes',
     },
   },
   {
@@ -201,7 +210,7 @@ export const routes: RouteRecordRaw[] = [
     meta: {
       layout: 'auth',
       requiresAuth: true,
-      title: 'Delivery Telemetry & Custody',
+      title: 'Delivery Details',
     },
   },
   {
@@ -211,7 +220,7 @@ export const routes: RouteRecordRaw[] = [
     meta: {
       layout: 'auth',
       requiresAuth: true,
-      title: 'Operator Profile',
+      title: 'Profile & Settings',
     },
   },
   {

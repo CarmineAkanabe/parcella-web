@@ -4,24 +4,24 @@ import { StatusPill } from '@/components/common'
 const trustMetrics = [
   {
     value: '100%',
-    icon: 'mdi-shield-lock-outline',
+    icon: 'mdi-shield-check-outline',
     color: 'success',
-    title: 'Safe in Escrow',
+    title: 'Secure Payments',
     subtitle: 'Money held until delivery',
   },
   {
     value: '6-Digit',
     icon: 'mdi-key-variant',
     color: 'primary',
-    title: 'Delivery Code',
-    subtitle: 'Unlocks payment at drop-off',
+    title: 'Delivery Codes',
+    subtitle: 'Confirms every handover',
   },
   {
-    value: '500+',
-    icon: 'mdi-badge-account-horizontal-outline',
+    value: 'Easy',
+    icon: 'mdi-cash-refund',
     color: 'secondary',
-    title: 'Verified Riders',
-    subtitle: 'ID-checked in Douala & Yaoundé',
+    title: 'Refunds Granted',
+    subtitle: 'If cancelled before pickup',
   },
 ]
 </script>
@@ -41,7 +41,7 @@ const trustMetrics = [
         </h1>
 
         <p class="text-body-1 text-medium-emphasis mb-6 lh-relaxed">
-          Parcella holds your delivery payment safely in escrow. The courier only gets paid when
+          Guaranteed delivery with secure Mobile Money payments. The courier only gets paid when
           your receiver gets the package and shares the 6-digit delivery code.
         </p>
 
@@ -135,8 +135,8 @@ const trustMetrics = [
 
             <div class="escrow-lockbox-strip pa-3 rounded-lg d-flex flex-wrap align-center justify-space-between ga-2">
               <div>
-                <span class="text-caption text-medium-emphasis d-block">Held Safely in Escrow</span>
-                <span class="text-subtitle-1 font-mono font-weight-extrabold text-high-emphasis">25,000 XAF</span>
+                <span class="text-caption text-medium-emphasis d-block">Secure Payment</span>
+                <span class="text-subtitle-1 font-mono font-weight-extrabold text-high-emphasis">2,500 XAF</span>
               </div>
               <div class="pin-preview-pill px-3 py-1 rounded font-mono text-caption font-weight-bold">
                 <v-icon icon="mdi-key-outline" size="14" class="mr-1 text-success" />

@@ -16,26 +16,20 @@ const driverSummary = computed(() => authStore.user?.driver ?? null)
   <v-navigation-drawer
     :model-value="mdAndUp"
     :permanent="mdAndUp"
-    width="268"
+    width="256"
     class="sidebar-shell"
   >
-    <!-- Top Brand + Corridor Badge (Matches Stitch Screen 2) -->
     <div class="pa-4 sidebar-brand">
-      <RouterLink to="/" class="text-decoration-none d-inline-flex mb-3">
-        <AppLogo size="md" subtitle="Escrow Delivery Platform" />
+      <RouterLink to="/" class="text-decoration-none d-inline-flex">
+        <AppLogo size="md" subtitle="Guaranteed Delivery" />
       </RouterLink>
-
-      <div class="corridor-badge px-2.5 py-1 rounded d-inline-flex align-center ga-2 font-mono text-caption whitespace-nowrap">
-        <span class="corridor-dot flex-shrink-0" />
-        <span>DLA · YDE Active Corridor</span>
-      </div>
     </div>
 
     <v-divider />
 
     <div class="px-4 pt-4 pb-1">
       <span class="sidebar-section-label text-uppercase text-medium-emphasis">
-        Logistics Operations
+        Navigation
       </span>
     </div>
 
@@ -55,7 +49,7 @@ const driverSummary = computed(() => authStore.user?.driver ?? null)
 
     <div class="px-4 pt-3 pb-1">
       <span class="sidebar-section-label text-uppercase text-medium-emphasis">
-        Account &amp; Preferences
+        Account
       </span>
     </div>
 
@@ -74,35 +68,24 @@ const driverSummary = computed(() => authStore.user?.driver ?? null)
 
     <template #append>
       <v-divider />
-      <div class="pa-3 sidebar-footer-wrap">
-        <v-sheet
-          rounded="lg"
-          class="pa-3 sidebar-status-box d-flex flex-column ga-2"
+      <div class="pa-3">
+        <div
+          v-if="driverSummary"
+          class="px-3 py-2 rounded-lg sidebar-status-box d-flex align-center justify-space-between"
         >
-          <div class="d-flex align-center justify-space-between ga-1 whitespace-nowrap">
-            <div class="d-flex align-center ga-1 text-caption font-weight-bold text-success">
-              <v-icon icon="mdi-shield-check" size="15" color="success" />
-              <span>CEMAC Escrow Shield</span>
-            </div>
-            <span class="active-mini-pill font-mono font-weight-bold">
-              ACTIVE
-            </span>
-          </div>
+          <span class="text-caption font-weight-semibold text-medium-emphasis">Status</span>
+          <StatusPill :status="driverSummary.availabilityStatus" size="x-small" />
+        </div>
 
-          <p class="text-caption text-medium-emphasis mb-0 lh-snug">
-            <template v-if="driverSummary">
-              Driver Trust Score: <strong class="font-mono text-high-emphasis">{{ driverSummary.trustScore.toFixed(0) }} pts</strong> · Verified handovers.
-            </template>
-            <template v-else>
-              Funds remain locked in regulated escrow until 6-digit handover verification.
-            </template>
-          </p>
-
-          <div v-if="driverSummary" class="d-flex align-center justify-space-between pt-1">
-            <span class="text-caption text-medium-emphasis">Availability</span>
-            <StatusPill :status="driverSummary.availabilityStatus" size="x-small" />
-          </div>
-        </v-sheet>
+        <div class="d-flex align-center justify-space-between px-2 pt-2 text-caption text-medium-emphasis">
+          <RouterLink to="/terms" class="footer-link text-decoration-none">
+            Terms &amp; Conditions
+          </RouterLink>
+          <span>·</span>
+          <RouterLink to="/about" class="footer-link text-decoration-none">
+            About
+          </RouterLink>
+        </div>
       </div>
     </template>
   </v-navigation-drawer>
@@ -112,19 +95,6 @@ const driverSummary = computed(() => authStore.user?.driver ?? null)
 .sidebar-shell {
   background-color: rgb(var(--v-theme-surface));
   border-right: 1px solid var(--border-subtle);
-}
-
-.whitespace-nowrap {
-  white-space: nowrap;
-}
-
-.lh-tight {
-  line-height: 1.15;
-}
-
-.lh-snug {
-  line-height: 1.38;
-  font-size: 11px !important;
 }
 
 .sidebar-section-label {
@@ -138,35 +108,16 @@ const driverSummary = computed(() => authStore.user?.driver ?? null)
   font-weight: 500;
 }
 
-.corridor-badge {
-  background-color: rgb(var(--v-theme-surface-variant));
-  border: 1px solid var(--border-subtle);
-  font-size: 11px !important;
-  padding: 4px 8px;
-}
-
-.corridor-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: rgb(var(--v-theme-success));
-}
-
-.active-mini-pill {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background-color: rgba(var(--v-theme-success), 0.14);
-  color: rgb(var(--v-theme-success));
-}
-
-.sidebar-footer-wrap {
-  background-color: rgba(var(--v-theme-surface-variant), 0.45);
-}
-
 .sidebar-status-box {
-  background-color: rgb(var(--v-theme-surface));
+  background-color: rgba(var(--v-theme-surface-variant), 0.45);
   border: 1px solid var(--border-subtle);
+}
+
+.footer-link {
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+
+.footer-link:hover {
+  color: rgb(var(--v-theme-primary));
 }
 </style>

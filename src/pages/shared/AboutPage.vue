@@ -9,9 +9,9 @@ const informalPainPoints = [
 ]
 
 const parcellaStandards = [
-  'The delivery fee is paid into escrow before the courier picks up the package.',
-  '6-digit pickup and delivery codes prove who has the package at every step.',
-  'The courier is paid immediately via Mobile Money as soon as the delivery code is confirmed.',
+  'Secure Payments: the delivery fee is protected before the courier picks up the package.',
+  'Guaranteed Delivery: 6-digit pickup and delivery codes verify every handover.',
+  'Refunds Granted: automatic refunds if a request is cancelled before pickup.',
 ]
 
 const coverageHubs = [
@@ -48,13 +48,16 @@ const coverageHubs = [
           </p>
 
           <p class="text-body-2 text-medium-emphasis mb-6 lh-relaxed">
-            Parcella solves this with <strong>escrow</strong>: your money is held safely until the package reaches the receiver
-            and they share their 6-digit delivery code.
+            Parcella gives you <strong>guaranteed delivery</strong> and <strong>secure payments</strong>:
+            your money is protected until the package reaches the receiver and they share their 6-digit delivery code.
           </p>
 
           <div class="d-flex flex-wrap align-center ga-3">
             <v-btn color="primary" variant="flat" prepend-icon="mdi-package-variant-closed" to="/register" class="font-weight-bold px-5">
               Get Started
+            </v-btn>
+            <v-btn variant="tonal" color="secondary" prepend-icon="mdi-file-document-outline" to="/terms" class="font-weight-bold">
+              Terms &amp; Conditions
             </v-btn>
             <v-btn
               variant="outlined"
@@ -65,7 +68,7 @@ const coverageHubs = [
               rel="noopener noreferrer"
               class="font-weight-bold"
             >
-              Built by CarmineAkanabe
+              GitHub
             </v-btn>
           </div>
         </v-col>
@@ -94,10 +97,10 @@ const coverageHubs = [
             Why We Built It
           </div>
           <h2 class="text-h4 font-weight-extrabold text-high-emphasis mb-1">
-            Informal Delivery vs. Parcella Escrow
+            Informal Delivery vs. Parcella
           </h2>
           <p class="text-body-2 text-medium-emphasis mb-0">
-            How holding the payment until drop-off protects both the sender and the driver.
+            How secure payments and 6-digit codes protect both the sender and the driver.
           </p>
         </div>
 
@@ -105,7 +108,7 @@ const coverageHubs = [
           <v-col cols="12" md="6" class="d-flex">
             <AppCard class="w-100 comparison-card--risk">
               <v-chip size="x-small" color="error" variant="tonal" prepend-icon="mdi-alert-circle-outline" class="font-weight-bold mb-3">
-                Without Escrow
+                Informal Riders
               </v-chip>
               <h3 class="text-h6 font-weight-bold mb-3">The Problem with Informal Riders</h3>
               <div class="d-flex flex-column ga-3">

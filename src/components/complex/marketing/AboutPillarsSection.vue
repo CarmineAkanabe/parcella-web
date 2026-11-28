@@ -38,14 +38,14 @@ const fleetModalities = [
     </div>
 
     <div class="d-flex flex-column ga-6">
-      <!-- Pillar 1: Mobile Money Escrow -->
+      <!-- Pillar 1: Secure Mobile Money Payments -->
       <AppCard>
         <v-row class="align-center">
           <v-col cols="12" md="7">
             <v-chip size="x-small" color="primary" variant="tonal" class="font-weight-bold mb-3">
-              1 · Safe Payments
+              1 · Secure Payments
             </v-chip>
-            <h3 class="text-h5 font-weight-bold mb-2">Mobile Money Escrow</h3>
+            <h3 class="text-h5 font-weight-bold mb-2">Protected Mobile Money Payments</h3>
             <p class="text-body-2 text-medium-emphasis mb-4 lh-relaxed">
               When you book a delivery, your payment is held safely by Parcella instead of going straight
               to a stranger's pocket. Once the package is delivered and the 6-digit code is confirmed, the courier is paid automatically.
@@ -69,10 +69,10 @@ const fleetModalities = [
             <div class="state-machine-box pa-4 rounded-lg d-flex flex-column ga-2 text-caption">
               <div class="d-flex justify-space-between align-center pb-2 border-b-subtle">
                 <span class="font-weight-bold text-primary">How Your Money Moves</span>
-                <span class="font-mono font-weight-bold">25,000 XAF</span>
+                <span class="font-mono font-weight-bold">2,500 XAF</span>
               </div>
               <div class="d-flex justify-space-between align-center py-1">
-                <span>1. Paid into Escrow</span>
+                <span>1. Payment Secured</span>
                 <StatusPill status="HELD" size="x-small" />
               </div>
               <div class="d-flex justify-space-between align-center py-1">
@@ -125,17 +125,16 @@ const fleetModalities = [
         </v-row>
       </AppCard>
 
-      <!-- Pillar 3: Fair Dispute Resolution -->
+      <!-- Pillar 3: Refunds & Dispute Support -->
       <AppCard>
         <v-row class="align-center">
           <v-col cols="12" md="7">
             <v-chip size="x-small" color="primary" variant="tonal" class="font-weight-bold mb-3">
-              3 · Dispute Support
+              3 · Refunds Granted
             </v-chip>
-            <h3 class="text-h5 font-weight-bold mb-2">Fair Help When Something Goes Wrong</h3>
+            <h3 class="text-h5 font-weight-bold mb-2">Refunds &amp; Dispute Support</h3>
             <p class="text-body-2 text-medium-emphasis mb-4 lh-relaxed">
-              If a package arrives damaged or a delivery cannot be completed, either side can open a dispute.
-              The money stays paused in escrow while an admin reviews the delivery history and either refunds the sender or pays the courier.
+              Cancelled deliveries before pickup are refunded. If an issue happens after pickup, either side can open a dispute and an admin will review the delivery codes to refund the sender or pay the courier.
             </p>
           </v-col>
           <v-col cols="12" md="5">

@@ -143,9 +143,9 @@ async function handleUpload(): Promise<void> {
       density="comfortable"
       class="mb-4"
     >
-      <div class="text-subtitle-2 font-weight-bold">Compliance Status: Approved</div>
+      <div class="text-subtitle-2 font-weight-bold">Driver License Approved</div>
       <div class="text-body-2 mt-1">
-        Your courier license is verified. You are authorized to accept parcel delivery assignments across Douala and Yaoundé.
+        Your driver's license is verified. You can go online and accept delivery requests.
       </div>
     </v-alert>
 

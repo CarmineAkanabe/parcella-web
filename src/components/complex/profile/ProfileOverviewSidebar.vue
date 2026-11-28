@@ -72,7 +72,6 @@ async function handleRemoveAvatar(): Promise<void> {
         </div>
         <div class="d-flex flex-column align-end ga-1">
           <StatusPill :status="user.role" size="x-small" />
-          <span class="text-caption font-mono text-medium-emphasis">Escrow Verified</span>
         </div>
       </div>
 
@@ -132,8 +131,8 @@ async function handleRemoveAvatar(): Promise<void> {
           <span class="font-weight-semibold">{{ formatDateTime(user.createdAt) }}</span>
         </div>
         <div class="d-flex justify-space-between">
-          <span class="text-medium-emphasis">Escrow Protection:</span>
-          <span class="font-mono text-success font-weight-bold">● 100% Active</span>
+          <span class="text-medium-emphasis">Account Status:</span>
+          <span class="text-success font-weight-bold">Active</span>
         </div>
       </div>
     </AppCard>
@@ -141,7 +140,7 @@ async function handleRemoveAvatar(): Promise<void> {
     <!-- Card 2: Driver Status & Standing -->
     <AppCard v-if="driverSummary">
       <div class="d-flex align-center justify-space-between mb-4">
-        <h3 class="text-subtitle-1 font-weight-bold">Courier Standing</h3>
+        <h3 class="text-subtitle-1 font-weight-bold">Driver Status</h3>
         <StatusPill :status="driverSummary.verificationStatus" size="x-small" />
       </div>
 
@@ -153,7 +152,7 @@ async function handleRemoveAvatar(): Promise<void> {
         density="compact"
         class="mb-4 text-caption"
       >
-        <div class="font-weight-bold mb-1">Application Notice</div>
+        <div class="font-weight-bold mb-1">Verification Feedback</div>
         <div>{{ driverSummary.verificationNote }}</div>
         <v-btn
           size="x-small"
@@ -162,20 +161,20 @@ async function handleRemoveAvatar(): Promise<void> {
           class="px-0 mt-2 font-weight-bold"
           to="/driver/vehicles"
         >
-          Update Documents &rarr;
+          Update License &rarr;
         </v-btn>
       </v-alert>
 
       <div class="availability-banner pa-3 rounded-lg d-flex align-center justify-space-between mb-4">
         <div>
-          <div class="text-body-2 font-weight-bold">Dispatch Status</div>
-          <div class="text-caption text-medium-emphasis">Live standing on the Parcella ledger</div>
+          <div class="text-body-2 font-weight-bold">Availability</div>
+          <div class="text-caption text-medium-emphasis">Current status</div>
         </div>
         <StatusPill :status="driverSummary.availabilityStatus" size="small" />
       </div>
 
       <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis mb-2">
-        Delivery Escrow Performance
+        Performance
       </div>
 
       <div class="metrics-grid">

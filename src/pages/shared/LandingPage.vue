@@ -4,24 +4,24 @@ import LandingHeroSection from '@/components/complex/marketing/LandingHeroSectio
 import LandingDualValueSection from '@/components/complex/marketing/LandingDualValueSection.vue'
 import LandingMobileAppBanner from '@/components/complex/marketing/LandingMobileAppBanner.vue'
 
-const escrowSteps = [
+const deliverySteps = [
   {
     step: 'Step 1',
-    icon: 'mdi-cash-lock',
-    title: 'Book & Pay into Escrow',
-    detail: 'Pick your pickup and drop-off spots on the map and pay with Mobile Money. Parcella holds the money safely.',
+    icon: 'mdi-shield-check-outline',
+    title: 'Book & Pay Securely',
+    detail: 'Choose your pickup and drop-off points, pick a verified courier, and pay with Mobile Money.',
   },
   {
     step: 'Step 2',
-    icon: 'mdi-qrcode-scan',
-    title: 'Share the Pickup Code',
-    detail: 'When your verified courier arrives, give them your 6-digit pickup code so the app knows they have your package.',
+    icon: 'mdi-dialpad',
+    title: 'Share Pickup Code',
+    detail: 'Give the courier your 6-digit pickup code when they arrive to collect your package.',
   },
   {
     step: 'Step 3',
     icon: 'mdi-check-decagram-outline',
-    title: 'Confirm Drop-off & Release Pay',
-    detail: 'Your receiver checks the package and gives the 6-digit delivery code. The courier gets paid right away.',
+    title: 'Guaranteed Delivery',
+    detail: 'The receiver shares their 6-digit delivery code at drop-off and the courier gets paid.',
   },
 ]
 </script>
@@ -47,7 +47,7 @@ const escrowSteps = [
         </div>
 
         <v-row>
-          <v-col v-for="item in escrowSteps" :key="item.step" cols="12" md="4">
+          <v-col v-for="item in deliverySteps" :key="item.step" cols="12" md="4">
             <AppCard class="fill-height">
               <div class="d-flex align-center justify-space-between mb-3">
                 <v-chip size="x-small" color="primary" variant="tonal" class="font-weight-bold">

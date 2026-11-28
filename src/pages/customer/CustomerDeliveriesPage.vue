@@ -86,9 +86,8 @@ function switchStatus(status: StatusFilter): void {
 <template>
   <div>
     <PageHeader
-      eyebrow="Customer Waybill Registry"
       title="My Deliveries"
-      subtitle="Browse your outbound dispatches as sender and inbound parcels as receiver."
+      subtitle="View packages you have sent or are receiving."
     >
       <template #actions>
         <div class="d-flex align-center ga-2">
@@ -140,7 +139,7 @@ function switchStatus(status: StatusFilter): void {
 
       <span v-if="activeTab === 'receiver'" class="text-caption text-medium-emphasis">
         <v-icon icon="mdi-information-outline" size="15" class="mr-1" />
-        Unpaid deliveries remain private to the sender until escrow payment is completed.
+        Unpaid requests only appear here after the sender completes payment.
       </span>
     </div>
 
@@ -152,11 +151,11 @@ function switchStatus(status: StatusFilter): void {
       :items-per-page="itemsPerPage"
       :loading="isLoading"
       :error="loadError"
-      :empty-title="activeTab === 'sender' ? 'No outbound deliveries found' : 'No inbound deliveries yet'"
+      :empty-title="activeTab === 'sender' ? 'No sent deliveries found' : 'No incoming deliveries yet'"
       :empty-description="
         activeTab === 'sender'
-          ? 'Create a new delivery request to match with a nearby verified courier.'
-          : 'Deliveries addressed to you will appear here as soon as the sender completes escrow payment.'
+          ? 'Create a new delivery request to match with a nearby courier.'
+          : 'Deliveries addressed to you will appear here once paid by the sender.'
       "
       @update:page="tablePage = $event"
       @update:items-per-page="itemsPerPage = $event"

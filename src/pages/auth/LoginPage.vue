@@ -75,7 +75,7 @@ async function handleSubmit(): Promise<void> {
   <AuthShowcaseSplit>
     <AppCard class="fill-height d-flex flex-column justify-space-between pa-2 pa-sm-4" :loading="isSubmitting">
     <div>
-      <!-- Top Auth Switcher Tabs (Matches Stitch Header) -->
+      <!-- Top Auth Switcher Tabs -->
       <div class="d-flex flex-wrap align-center justify-space-between ga-2 pb-4 mb-5 auth-tabs-bar">
         <div class="d-flex align-center ga-6">
           <RouterLink to="/register" class="auth-tab text-subtitle-1 font-weight-semibold text-decoration-none">
@@ -85,16 +85,12 @@ async function handleSubmit(): Promise<void> {
             Sign In
           </span>
         </div>
-
-        <v-chip size="small" variant="outlined" class="font-mono text-caption">
-          Escrow Console Access
-        </v-chip>
       </div>
 
       <div class="mb-6">
-        <h2 class="text-h5 font-weight-bold mb-1">Welcome back to Parcella</h2>
+        <h2 class="text-h5 font-weight-bold mb-1">Welcome back</h2>
         <p class="text-body-2 text-medium-emphasis mb-0">
-          Enter your registered email and password to access your deliveries and escrow wallet.
+          Sign in with your email and password to manage your deliveries.
         </p>
       </div>
 
@@ -157,14 +153,11 @@ async function handleSubmit(): Promise<void> {
       </v-form>
     </div>
 
-    <div class="pt-6 mt-6 auth-footer-bar text-center">
-      <p class="text-caption text-medium-emphasis mb-3">
-        Protected by 2-step pickup and drop-off verification codes across Douala &amp; Yaoundé.
-      </p>
+    <div class="pt-5 mt-5 auth-footer-bar text-center">
       <div class="text-body-2">
         <span class="text-medium-emphasis">New to Parcella? </span>
         <RouterLink to="/register" class="text-primary font-weight-bold text-decoration-none">
-          Create a Protected Account
+          Create an Account
         </RouterLink>
       </div>
     </div>

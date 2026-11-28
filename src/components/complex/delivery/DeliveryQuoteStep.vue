@@ -194,14 +194,14 @@ onMounted(() => {
         </div>
       </v-col>
 
-      <!-- Right Column: Live Escrow Quote Breakdown -->
+      <!-- Right Column: Live Price Breakdown -->
       <v-col cols="12" md="5">
         <div class="quote-box pa-4 rounded-lg d-flex flex-column justify-space-between ga-4 h-100">
           <div>
             <div class="d-flex align-center justify-space-between mb-3">
               <div class="d-flex align-center ga-2">
-                <v-icon icon="mdi-shield-lock-outline" color="primary" size="20" />
-                <span class="text-subtitle-1 font-weight-bold">Escrow Quote Breakdown</span>
+                <v-icon icon="mdi-receipt-text-outline" color="primary" size="20" />
+                <span class="text-subtitle-1 font-weight-bold">Price Breakdown</span>
               </div>
               <v-chip size="x-small" color="success" variant="tonal" class="font-mono">
                 XAF

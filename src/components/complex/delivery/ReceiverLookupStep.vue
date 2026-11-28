@@ -114,9 +114,9 @@ function clearRecipient(): void {
 <template>
   <div class="d-flex flex-column ga-4">
     <div>
-      <h3 class="text-subtitle-1 font-weight-bold mb-1">Find Registered Recipient</h3>
+      <h3 class="text-subtitle-1 font-weight-bold mb-1">Find Recipient</h3>
       <p class="text-body-2 text-medium-emphasis mb-0">
-        For escrow security, the receiver must have a registered Customer account so they can receive the 6-digit delivery verification code.
+        Look up the receiver by their registered email address or phone number.
       </p>
     </div>
 

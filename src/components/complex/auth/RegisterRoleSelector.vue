@@ -14,14 +14,14 @@ const emit = defineEmits<{
 const ROLE_OPTIONS: Array<{ value: RegisterRole; badge?: string; title: string; subtitle: string }> = [
   {
     value: 'CUSTOMER',
-    badge: 'Sender / Buyer',
+    badge: 'Sender / Receiver',
     title: 'Customer',
-    subtitle: 'Send & receive packages with escrow payment security.',
+    subtitle: 'Send and receive packages with guaranteed delivery.',
   },
   {
     value: 'DRIVER',
     title: 'Courier / Driver',
-    subtitle: 'Deliver packages & earn verified daily payouts.',
+    subtitle: 'Deliver packages and withdraw earnings to Mobile Money.',
   },
 ]
 </script>

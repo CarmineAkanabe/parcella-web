@@ -105,13 +105,13 @@ onMounted(fetchDelivery)
       <v-row class="mt-2" dense>
         <!-- Column 1: Route & Package Specification -->
         <v-col cols="12" md="5" :lg="delivery.pickupCode || delivery.deliveryCode ? 4 : 6">
-          <AppCard class="fill-height" eyebrow="01 / ROUTE &amp; PARCEL" title="Waybill Specification">
+          <AppCard class="fill-height" title="Route &amp; Package">
             <div class="d-flex flex-column ga-4">
               <div class="route-box pa-3 rounded-lg d-flex flex-column ga-3">
                 <div class="d-flex align-start ga-2">
                   <v-icon icon="mdi-circle-slice-8" color="primary" size="18" class="mt-0-5" />
                   <div>
-                    <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Pickup Origin</div>
+                    <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Pickup</div>
                     <div class="text-body-2 font-weight-bold">{{ delivery.pickup.address }}</div>
                     <div class="font-mono text-caption text-medium-emphasis">
                       {{ delivery.pickup.lat.toFixed(5) }}° N, {{ delivery.pickup.lng.toFixed(5) }}° E
@@ -122,7 +122,7 @@ onMounted(fetchDelivery)
                 <div class="d-flex align-start ga-2">
                   <v-icon icon="mdi-map-marker-check" color="success" size="18" class="mt-0-5" />
                   <div>
-                    <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Drop-Off Destination</div>
+                    <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Destination</div>
                     <div class="text-body-2 font-weight-bold">{{ delivery.destination.address }}</div>
                     <div class="font-mono text-caption text-medium-emphasis">
                       {{ delivery.destination.lat.toFixed(5) }}° N, {{ delivery.destination.lng.toFixed(5) }}° E
@@ -133,7 +133,7 @@ onMounted(fetchDelivery)
 
               <div class="meta-box pa-3 rounded-lg">
                 <div class="d-flex align-center justify-space-between mb-1">
-                  <span class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Package Contents</span>
+                  <span class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Package</span>
                   <v-chip size="x-small" variant="outlined" class="font-mono">{{ delivery.packageSize }}</v-chip>
                 </div>
                 <div class="text-body-2">{{ delivery.packageDescription }}</div>
@@ -141,9 +141,9 @@ onMounted(fetchDelivery)
 
               <div class="fee-box pa-3 rounded-lg d-flex align-center justify-space-between">
                 <div>
-                  <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Total Delivery Fee</div>
+                  <div class="text-caption font-weight-bold text-uppercase text-medium-emphasis">Delivery Fee</div>
                   <div class="text-caption text-medium-emphasis">
-                    {{ delivery.paymentStatus ? `Payment: ${delivery.paymentStatus}` : 'Escrow payment unlocks in Slice F5' }}
+                    {{ delivery.paymentStatus ? `Payment: ${delivery.paymentStatus}` : 'Unpaid request' }}
                   </div>
                 </div>
                 <span class="font-mono text-h5 font-weight-bold text-primary">
@@ -156,7 +156,7 @@ onMounted(fetchDelivery)
 
         <!-- Column 2: Participants & Assigned Courier -->
         <v-col cols="12" md="7" :lg="delivery.pickupCode || delivery.deliveryCode ? 4 : 6">
-          <AppCard class="fill-height" eyebrow="02 / PARTICIPANTS &amp; COURIER" title="Custody Chain">
+          <AppCard class="fill-height" title="Participants &amp; Courier">
             <div class="d-flex flex-column ga-3">
               <v-row dense>
                 <v-col cols="12" sm="6">

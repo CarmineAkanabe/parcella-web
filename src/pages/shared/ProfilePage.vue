@@ -109,10 +109,9 @@ async function handleSave(): Promise<void> {
 
 <template>
   <div>
-    <!-- Top PageHeader (Matches Stitch Screen 2) -->
     <PageHeader
-      title="Account &amp; Profile"
-      subtitle="Manage your personal credentials, Mobile Money payout accounts, and default dispatch hub coordinates."
+      title="Profile &amp; Settings"
+      subtitle="Manage your personal information, Mobile Money number, and default address."
     >
       <template #status>
         <StatusPill :status="primaryStatus" />
@@ -151,8 +150,8 @@ async function handleSave(): Promise<void> {
 
           <!-- Card 3: Personal Information & Contacts -->
           <AppCard
-            title="Personal Information &amp; Contacts"
-            subtitle="Updates reflect across active delivery handshakes and carrier manifest records."
+            title="Personal Information"
+            subtitle="Keep your name and contact numbers up to date."
             :loading="isSaving"
           >
             <template #actions>
@@ -190,9 +189,9 @@ async function handleSave(): Promise<void> {
               <v-row dense>
                 <v-col cols="12" md="6">
                   <div class="d-flex align-center justify-space-between">
-                    <label class="field-label">Mobile Money Payout Number</label>
+                    <label class="field-label">Mobile Money Number</label>
                     <v-chip size="x-small" color="success" variant="tonal" class="font-mono font-weight-bold mb-1">
-                      PRIMARY ESCROW
+                      Payments
                     </v-chip>
                   </div>
                   <v-text-field
@@ -208,8 +207,8 @@ async function handleSave(): Promise<void> {
                 </v-col>
                 <v-col cols="12" md="6">
                   <div class="d-flex align-center justify-space-between">
-                    <label class="field-label">Backup / Dispatch Contact Number</label>
-                    <span class="text-caption font-mono text-medium-emphasis mb-1">SMS &amp; Calls</span>
+                    <label class="field-label">Preferred Contact Number</label>
+                    <span class="text-caption font-mono text-medium-emphasis mb-1">Calls &amp; SMS</span>
                   </div>
                   <v-text-field
                     v-model="preferredContactNumber"
@@ -226,18 +225,12 @@ async function handleSave(): Promise<void> {
             </div>
           </AppCard>
 
-          <!-- Card 4: Default Dispatch Hub & Map -->
+          <!-- Card 4: Default Location & Map -->
           <AppCard
-            title="Default Dispatch Hub &amp; Rendezvous Point"
-            subtitle="Couriers within proximity receive priority alerts for incoming parcel escrows."
+            title="Default Address"
+            subtitle="Pin your usual pickup or drop-off address on the map."
             :loading="isSaving"
           >
-            <template #actions>
-              <v-chip size="x-small" color="primary" variant="tonal" class="font-mono font-weight-bold">
-                GEO-FENCE PIN
-              </v-chip>
-            </template>
-
             <EmptyState
               v-if="isAdmin && !registeredLocation && !showLocationEditorForAdmin"
               compact
@@ -251,7 +244,7 @@ async function handleSave(): Promise<void> {
             <LocationPicker
               v-else
               :model-value="registeredLocation"
-              label="Confirmed Physical Dispatch Address &amp; Landmarks"
+              label="Street Address &amp; Landmark"
               :disabled="isSaving"
               :error-message="firstErrorForPrefix('registeredLocation')"
               @update:model-value="handleLocationChange"
@@ -260,10 +253,10 @@ async function handleSave(): Promise<void> {
             <template #footer>
               <div class="d-flex flex-wrap align-center justify-space-between ga-3">
                 <v-btn variant="outlined" color="secondary" size="small" prepend-icon="mdi-restore" :disabled="isSaving" @click="syncFormFromUser">
-                  Reset to Saved Location
+                  Reset
                 </v-btn>
                 <v-btn type="submit" color="primary" variant="flat" prepend-icon="mdi-check-circle-outline" :loading="isSaving" :disabled="isSaving" class="font-weight-bold px-5">
-                  Save Profile &amp; Hub Changes
+                  Save Changes
                 </v-btn>
               </div>
             </template>

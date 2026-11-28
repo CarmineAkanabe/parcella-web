@@ -166,8 +166,8 @@ async function handleSubmit(): Promise<void> {
 
             <div>
               <div class="d-flex align-center justify-space-between mb-1">
-                <label class="field-label mb-0">Phone / Mobile Money Number</label>
-                <span class="text-caption font-mono text-success font-weight-semibold">● Cameroon (+237)</span>
+                <label class="field-label mb-0">Mobile Money Number</label>
+                <span class="text-caption font-mono text-success font-weight-semibold">Cameroon (+237)</span>
               </div>
               <v-text-field
                 v-model="paymentPhoneNumber"
@@ -178,12 +178,9 @@ async function handleSubmit(): Promise<void> {
                 :error-messages="firstError('paymentPhoneNumber')"
                 @update:model-value="clearField('paymentPhoneNumber')"
               />
-              <span class="text-caption text-medium-emphasis d-block mt-1">
-                Used for instant mobile money escrow releases &amp; courier coordination.
-              </span>
             </div>
 
-            <v-checkbox v-model="syncContactPhone" label="Use this phone number to receive 6-digit SMS delivery handshake codes." />
+            <v-checkbox v-model="syncContactPhone" label="Use this same phone number for delivery calls and messages." />
 
             <div v-if="!syncContactPhone">
               <label class="field-label">Preferred Contact Number</label>
@@ -214,18 +211,7 @@ async function handleSubmit(): Promise<void> {
               />
             </div>
 
-            <v-sheet rounded="lg" class="step2-preview-box pa-3 d-flex align-center justify-space-between ga-3">
-              <div class="d-flex align-center ga-2">
-                <v-icon icon="mdi-map-marker-radius-outline" color="primary" size="20" />
-                <div>
-                  <div class="text-caption font-weight-bold">Next Step: Default Hub / Landmark</div>
-                  <div class="text-caption text-medium-emphasis">Pin your Douala or Yaoundé neighborhood on the interactive map</div>
-                </div>
-              </div>
-              <span class="font-mono text-caption text-medium-emphasis d-none d-sm-inline">Step 2/2</span>
-            </v-sheet>
-
-            <v-btn type="submit" color="primary" variant="flat" size="large" block append-icon="mdi-arrow-right" class="font-weight-bold">
+            <v-btn type="submit" color="primary" variant="flat" size="large" block append-icon="mdi-arrow-right" class="font-weight-bold mt-2">
               Continue to Default Location
             </v-btn>
           </div>
@@ -237,7 +223,7 @@ async function handleSubmit(): Promise<void> {
             <LocationPicker
               ref="locationPickerRef"
               :model-value="registeredLocation"
-              label="Default Dispatch Hub &amp; Landmark"
+              label="Default Address &amp; Landmark"
               :disabled="isSubmitting"
               :error-message="firstErrorForPrefix('registeredLocation')"
               @update:model-value="handleLocationUpdate"
@@ -248,21 +234,22 @@ async function handleSubmit(): Promise<void> {
                 Back
               </v-btn>
               <v-btn type="submit" color="primary" variant="flat" size="large" append-icon="mdi-arrow-right" :loading="isSubmitting" :disabled="isSubmitting" class="flex-grow-1 font-weight-bold">
-                Create Protected Account
+                Create Account
               </v-btn>
             </div>
           </div>
         </v-form>
       </div>
 
-      <div class="pt-5 mt-5 auth-footer-bar text-center">
+      <div class="pt-4 mt-4 auth-footer-bar text-center">
         <p class="text-caption text-medium-emphasis mb-2">
-          By continuing, you agree to Parcella's Escrow Service Terms &amp; Carrier Protocols.
+          By creating an account, you agree to our
+          <RouterLink to="/terms" class="text-primary font-weight-semibold text-decoration-none">Terms &amp; Conditions</RouterLink>.
         </p>
         <div class="text-body-2">
-          <span class="text-medium-emphasis">Already have an active account? </span>
+          <span class="text-medium-emphasis">Already have an account? </span>
           <RouterLink to="/login" class="text-primary font-weight-bold text-decoration-none">
-            Sign In to Dashboard
+            Sign In
           </RouterLink>
         </div>
       </div>

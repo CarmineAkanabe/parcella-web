@@ -76,10 +76,48 @@ kbd {
   margin-bottom: 6px;
 }
 
-// Accessible Focus Ring
-:focus-visible {
+// Accessible Focus Ring (Buttons, Links, Custom Cards — never inner native inputs inside Vuetify v-field)
+:focus-visible:not(input):not(textarea):not(select) {
   outline: 2px solid rgb(var(--v-theme-primary));
   outline-offset: 2px;
+}
+
+// Clean Vuetify 4 Outlined Input Focus & Active State
+.v-field input:focus,
+.v-field input:focus-visible,
+.v-field textarea:focus,
+.v-field textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.v-field--variant-outlined {
+  border-radius: var(--radius-md) !important;
+  background-color: rgb(var(--v-theme-surface));
+  transition: box-shadow var(--transition-fast);
+
+  .v-field__outline {
+    --v-field-border-opacity: 0.22;
+  }
+
+  &:hover:not(.v-field--focused):not(.v-field--disabled) .v-field__outline {
+    --v-field-border-opacity: 0.42;
+  }
+
+  &.v-field--focused {
+    .v-field__outline {
+      --v-field-border-width: 1.5px;
+      --v-field-border-opacity: 1;
+    }
+
+    &:not(.v-field--error) {
+      box-shadow: 0 0 0 3px rgba(var(--v-theme-primary), 0.12);
+    }
+
+    &.v-field--error {
+      box-shadow: 0 0 0 3px rgba(var(--v-theme-error), 0.12);
+    }
+  }
 }
 
 // Tactile Button Press Feedback

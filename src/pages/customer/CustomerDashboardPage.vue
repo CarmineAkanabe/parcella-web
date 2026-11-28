@@ -47,9 +47,8 @@ onMounted(() => {
 <template>
   <div>
     <PageHeader
-      eyebrow="Customer Workspace"
-      title="Shipper Operations Overview"
-      subtitle="Dispatch parcels across Douala and Yaoundé, monitor waybills, and view your pickup handshake codes."
+      title="Customer Dashboard"
+      subtitle="Track your active deliveries and pickup or delivery codes."
     >
       <template #actions>
         <div class="d-flex align-center ga-2">
@@ -75,7 +74,7 @@ onMounted(() => {
 
     <v-row class="mt-2" dense>
       <v-col cols="12" md="4">
-        <AppCard class="fill-height" eyebrow="OUTBOUND WAYBILLS" title="Sent as Sender">
+        <AppCard class="fill-height" title="Sent Packages">
           <div class="d-flex align-center justify-space-between">
             <span class="text-h4 font-mono font-weight-bold text-primary">
               {{ totalOutbound }}
@@ -83,13 +82,13 @@ onMounted(() => {
             <StatusPill status="REQUESTED" size="small" />
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            {{ requestedCount }} recent waybill(s) awaiting escrow payment
+            {{ requestedCount }} awaiting payment
           </div>
         </AppCard>
       </v-col>
 
       <v-col cols="12" md="4">
-        <AppCard class="fill-height" eyebrow="INBOUND PARCELS" title="Receiving as Recipient">
+        <AppCard class="fill-height" title="Incoming Packages">
           <div class="d-flex align-center justify-space-between">
             <span class="text-h4 font-mono font-weight-bold">
               {{ totalInbound }}
@@ -97,19 +96,19 @@ onMounted(() => {
             <StatusPill status="IN_TRANSIT" size="small" />
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            Paid dispatches where you hold the 6-digit delivery code
+            Deliveries addressed to you
           </div>
         </AppCard>
       </v-col>
 
       <v-col cols="12" md="4">
-        <AppCard class="fill-height" eyebrow="HANDSHAKE SECURITY" title="2-Step Code Protection">
+        <AppCard class="fill-height" title="Guaranteed Delivery">
           <div class="d-flex align-center justify-space-between">
-            <span class="text-h6 font-weight-bold text-success">6-Digit PINs</span>
-            <v-icon icon="mdi-shield-key-outline" color="success" size="28" />
+            <span class="text-h6 font-weight-bold text-success">6-Digit Codes</span>
+            <v-icon icon="mdi-shield-key-outline" color="success" size="26" />
           </div>
           <div class="text-caption text-medium-emphasis mt-1">
-            Separate pickup and drop-off codes protect sender, receiver, and courier
+            Pickup &amp; delivery codes verify every handover
           </div>
         </AppCard>
       </v-col>
@@ -117,9 +116,8 @@ onMounted(() => {
 
     <AppCard
       class="mt-4"
-      eyebrow="RECENT DISPATCHES"
-      title="Recent Outbound Deliveries"
-      subtitle="Your 5 most recent delivery requests created as sender."
+      title="Recent Deliveries"
+      subtitle="Your 5 most recent sent delivery requests."
     >
       <template #actions>
         <v-btn

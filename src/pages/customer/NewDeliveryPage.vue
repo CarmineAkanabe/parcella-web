@@ -158,9 +158,8 @@ async function handleCreateDelivery(): Promise<void> {
 <template>
   <div>
     <PageHeader
-      eyebrow="Escrow Dispatch Wizard"
-      title="Create New Delivery Request"
-      subtitle="Pin pickup and drop-off locations, select a verified courier, and lock in your quote."
+      title="New Delivery Request"
+      subtitle="Select pickup and drop-off locations, choose a courier, and confirm your quote."
       back-to="/customer/deliveries"
     />
 
